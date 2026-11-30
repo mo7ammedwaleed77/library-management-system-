@@ -234,8 +234,8 @@ python -m unittest discover -s tests -v
 
 | Name | Section | Responsibility |
 |---|---|---|
-| Mohammed Waleed Said | 2 | Database design, sample data, ERD, theme, reusable widgets and forms |
-| Raheem Eldin Ahmed Elsisi | 1 | Authentication, roles, user management, input validation, main window |
+| Raheem Eldin Ahmed Elsisi | 1 | Database design, sample data, ERD, theme, reusable widgets and forms |
+| Mohammed Waleed Said | 2 | Authentication, roles, user management, input validation, main window |
 | Ahmed Mostafa Hassan | 1 | Books module: CRUD, search and filtering |
 | Seif Eldin Mamdouh Tolba | 1 | Members, borrowing and returns, overdue and fines |
 | Salah Ahmed Mohamed | 1 | Reports, dashboard, CSV export, automated tests, documentation, demo video, integration |
