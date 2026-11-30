@@ -1,0 +1,53 @@
+// Paste this into https://dbdiagram.io  -> it draws the ERD. Export as PNG/PDF.
+
+Table users {
+  id integer [pk, increment]
+  username text [unique, not null]
+  password_hash text [not null]
+  full_name text [not null]
+  role text [not null, note: 'admin | librarian']
+}
+
+Table members {
+  id integer [pk, increment]
+  name text [not null]
+  phone text
+  email text [unique]
+  join_date text [not null]
+}
+
+Table categories {
+  id integer [pk, increment]
+  name text [unique, not null]
+}
+
+Table authors {
+  id integer [pk, increment]
+  name text [unique, not null]
+}
+
+Table books {
+  id integer [pk, increment]
+  title text [not null]
+  author_id integer [not null]
+  category_id integer [not null]
+  publish_year integer
+  copies_total integer [not null]
+  copies_available integer [not null]
+}
+
+Table loans {
+  id integer [pk, increment]
+  book_id integer [not null]
+  member_id integer [not null]
+  issued_by integer [not null]
+  loan_date text [not null]
+  due_date text [not null]
+  return_date text [note: 'NULL = not returned yet']
+}
+
+Ref: books.author_id > authors.id
+Ref: books.category_id > categories.id
+Ref: loans.book_id > books.id
+Ref: loans.member_id > members.id
+Ref: loans.issued_by > users.id

@@ -1,0 +1,3 @@
+# The core project uses ONLY the Python standard library (tkinter, sqlite3, hashlib).
+# Optional (only if you add charts later):
+# matplotlib
