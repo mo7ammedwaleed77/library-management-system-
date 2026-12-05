@@ -242,7 +242,7 @@ python -m unittest discover -s tests -v
 
 ## AI Tools Usage
 
-AI tools were used as learning and coding assistants. Every team member understands and can explain the code they submitted. The tools used, the components they helped with and the type of assistance are documented in [`docs/AI_usage.md`](docs/AI_usage.md).
+AI tools were used as learning and coding assistants. Every team member understands and can explain the code they submitted. The tools used, the components they helped with and the type of assistance.
 
 ---
 
