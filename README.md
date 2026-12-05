@@ -49,21 +49,7 @@ Built with **Python**, **Tkinter** and **SQLite** as the 2nd-year Python course 
 | Reports and statistics | Yes | No |
 | User management | Yes | No |
 
-## Development Status
-
-> Tick each item when it is finished and merged. Remove this section before the final submission.
-
-| Area | Status |
-|---|---|
-| Database schema, sample data, ERD | Done |
-| Login, password hashing, role-based menu, user management | Done |
-| Dashboard, theme and reusable widgets | Done |
-| Books: search, filters, add / edit / delete | Done |
-| Members: search, add / edit / delete | Done |
-| Loans and returns, overdue rules, fines | Done |
-| Reports (4) and CSV export | Done |
-| Automated tests (35 tests for the services layer) | Done |
-| Documentation review, demo video | In progress |
+[https://github.com/mo7ammedwaleed77/library-management-system-.git]
 
 ## Tech Stack
 
@@ -246,13 +232,13 @@ python -m unittest discover -s tests -v
 
 ## Team
 
-| Name | Edu ID | Section | Responsibility |
-|---|---|---|---|
-| _Member 1_ | | | Database design, sample data, ERD, theme, reusable widgets and forms |
-| _Member 2_ | | | Authentication, roles, user management, input validation, main window |
-| _Member 3_ | | | Books module: CRUD, search and filtering |
-| _Member 4_ | | | Members, borrowing and returns, overdue and fines |
-| _Member 5_ | | | Reports, dashboard, CSV export, automated tests, documentation, demo video, integration |
+| Name | Section | Responsibility |
+|---|---|---|
+| Raheem Eldin Ahmed Elsisi | 1 | Database design, sample data, ERD, theme, reusable widgets and forms |
+| Mohammed Waleed Said | 2 | Authentication, roles, user management, input validation, main window |
+| Ahmed Mostafa Hassan | 1 | Books module: CRUD, search and filtering |
+| Seif Eldin Mamdouh Tolba | 1 | Members, borrowing and returns, overdue and fines |
+| Salah Ahmed Mohamed | 1 | Reports, dashboard, CSV export, automated tests, documentation, demo video, integration |
 
 ## AI Tools Usage
 
