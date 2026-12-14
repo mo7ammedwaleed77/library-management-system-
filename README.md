@@ -122,6 +122,19 @@ python -m database.seed_data
 
 ---
 
+### Build Standalone Executable (Windows Deployment)
+
+To package the application into a standalone Windows executable (`LibrarySystem.exe`) that runs without a Python installation, install **PyInstaller** and run:
+
+```bash
+pip install pyinstaller
+python -m PyInstaller --noconsole --name LibrarySystem --add-data "database/schema.sql;database" main.py
+```
+
+The generated executable will be available inside `dist/LibrarySystem/LibrarySystem.exe`.
+
+---
+
 ## Default Accounts
 
 | Role | Username | Password | Access |
