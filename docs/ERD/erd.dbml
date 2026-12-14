@@ -1,0 +1,119 @@
+Table users {
+  id integer [pk, increment]
+  username text [unique, not null]
+  password_hash text [not null]
+  full_name text [not null]
+  role text [not null, note: 'admin | librarian | member']
+  member_id integer [unique, note: 'Required for member accounts; NULL for staff']
+}
+
+Table members {
+  id integer [pk, increment]
+  name text [not null]
+  phone text
+  email text [unique]
+  join_date text [not null, note: 'ISO date YYYY-MM-DD']
+}
+
+Table categories {
+  id integer [pk, increment]
+  name text [unique, not null]
+}
+
+Table authors {
+  id integer [pk, increment]
+  name text [unique, not null]
+}
+
+Table books {
+  id integer [pk, increment]
+  title text [not null]
+  author_id integer [not null]
+  category_id integer [not null]
+  publish_year integer
+  copies_total integer [not null, default: 1]
+  copies_available integer [not null, default: 1]
+}
+
+Table loans {
+  id integer [pk, increment]
+  book_id integer [not null]
+  member_id integer [not null]
+  issued_by integer [not null, note: 'Staff user who issued the loan']
+  loan_date text [not null]
+  due_date text [not null]
+  return_date text [note: 'NULL = still borrowed']
+  renewal_count integer [not null, default: 0]
+  fine_paid integer [not null, default: 0, note: '0 or 1']
+  fine_paid_amount real [not null, default: 0]
+}
+
+Table wallet_accounts {
+  member_id integer [pk, note: '1:1 with members; auto-created by trg_members_create_wallet']
+  balance real [not null, default: 0]
+  created_at text [not null]
+  updated_at text [not null]
+}
+
+Table wallet_transactions {
+  id integer [pk, increment]
+  member_id integer [not null]
+  transaction_type text [not null, note: 'top_up | fine_payment']
+  amount real [not null]
+  loan_id integer [note: 'Optional; set when paying a loan fine']
+  note text
+  created_at text [not null]
+}
+
+Table book_requests {
+  id integer [pk, increment]
+  member_id integer [not null]
+  book_id integer [not null]
+  quantity integer [not null]
+  request_date text [not null]
+  status text [not null, default: 'pending', note: 'pending | accepted | rejected']
+  reviewed_by integer
+  reviewed_date text
+}
+
+Table preorders {
+  id integer [pk, increment]
+  member_id integer [not null]
+  book_id integer [not null]
+  preorder_date text [not null, note: 'Timestamp YYYY-MM-DD HH:MM:SS for FIFO order']
+  status text [not null, default: 'waiting', note: 'waiting | ready | fulfilled | cancelled']
+  ready_date text
+  fulfilled_by integer
+  fulfilled_date text
+}
+
+Table renewal_requests {
+  id integer [pk, increment]
+  loan_id integer [not null]
+  request_date text [not null]
+  status text [not null, default: 'pending', note: 'pending | accepted | rejected']
+  reviewed_by integer
+  reviewed_date text
+  decision_note text
+}
+
+// 1:1 Relationships
+Ref: users.member_id - members.id
+Ref: wallet_accounts.member_id - members.id
+
+// 1:N Relationships
+Ref: books.author_id > authors.id
+Ref: books.category_id > categories.id
+Ref: loans.book_id > books.id
+Ref: loans.member_id > members.id
+Ref: loans.issued_by > users.id
+Ref: wallet_transactions.member_id > members.id
+Ref: wallet_transactions.loan_id > loans.id
+Ref: book_requests.member_id > members.id
+Ref: book_requests.book_id > books.id
+Ref: book_requests.reviewed_by > users.id
+Ref: preorders.member_id > members.id
+Ref: preorders.book_id > books.id
+Ref: preorders.fulfilled_by > users.id
+Ref: renewal_requests.loan_id > loans.id
+Ref: renewal_requests.reviewed_by > users.id
