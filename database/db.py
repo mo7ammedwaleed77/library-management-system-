@@ -1,13 +1,20 @@
 """Database connection helpers. Every service file uses get_connection()."""
 import sqlite3
+import sys
 from pathlib import Path
 from datetime import date
 
 from config import FINE_PER_DAY
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if getattr(sys, "frozen", False):
+    PROJECT_ROOT = Path(sys.executable).resolve().parent
+    BUNDLE_DIR = Path(getattr(sys, "_MEIPASS", PROJECT_ROOT))
+    SCHEMA_PATH = BUNDLE_DIR / "database" / "schema.sql"
+else:
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent
+    SCHEMA_PATH = Path(__file__).resolve().parent / "schema.sql"
+
 DB_PATH = PROJECT_ROOT / "library.db"
-SCHEMA_PATH = Path(__file__).resolve().parent / "schema.sql"
 
 
 def get_connection():
